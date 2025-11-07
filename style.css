@@ -1,0 +1,443 @@
+/* --- Kök Değişkenler (Temalar için Hazırlık) --- */
+:root {
+    --font-family: 'Inter', sans-serif;
+}
+
+/* Koyu Tema (dark) - Varsayılan */
+[data-theme="dark"] {
+    --bg-dark: #121212;
+    --bg-light: #1f1f1f;
+    --primary-color: #00bcd4; /* Aqua vurgu */
+    --text-color: #e0e0e0;
+    --module-bg: #242424;
+    --key-white: #ffffff;
+    --key-black: #121212;
+    --key-border: #4a4a4a;
+    --key-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --hover-bg: #333333;
+    --modal-bg: #242424;
+}
+
+/* Açık Tema (light) */
+[data-theme="light"] {
+    --bg-dark: #f0f0f0;
+    --bg-light: #ffffff;
+    --primary-color: #ff5722; /* Turuncu vurgu */
+    --text-color: #333333;
+    --module-bg: #e8e8e8;
+    --key-white: #ffffff;
+    --key-black: #1f1f1f;
+    --key-border: #cccccc;
+    --key-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --hover-bg: #d0d0d0;
+    --modal-bg: #ffffff;
+}
+
+/* Canlı Tema (vibrant) */
+[data-theme="vibrant"] {
+    --bg-dark: #1f013d;
+    --bg-light: #2c0850;
+    --primary-color: #ff00ff; /* Parlak Pembe */
+    --text-color: #e0e0e0;
+    --module-bg: #3d0a6c;
+    --key-white: #f8f8ff;
+    --key-black: #000000;
+    --key-border: #5a199c;
+    --key-shadow: 0 4px 8px rgba(255, 0, 255, 0.3);
+    --hover-bg: #4a197c;
+    --modal-bg: #3d0a6c;
+}
+
+/* --- Genel Stil --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+#app-container {
+    width: 95%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header ve Ayarlar/Info Butonları --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2.2em;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.icon-btn {
+    background: var(--module-bg);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.icon-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    transform: scale(1.05);
+}
+
+/* --- Görselleştirici Panel --- */
+#visualizer-panel {
+    width: 100%;
+    margin-bottom: 25px;
+    background-color: var(--bg-light);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    padding: 10px;
+}
+
+#analyzer-canvas {
+    width: 100%;
+    height: 120px; 
+    display: block;
+    border-radius: 8px;
+    background-color: var(--bg-dark);
+}
+
+/* --- Modül Dashboard (Rack) --- */
+#controls-rack {
+    display: grid;
+    /* 5 sütun veya minimum 220px genişliğinde modül yerleşimi */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: var(--bg-light);
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.module {
+    background-color: var(--module-bg);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--primary-color);
+    box-shadow: var(--key-shadow);
+    position: relative;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.module:hover {
+    box-shadow: 0 0 15px var(--primary-color);
+    transform: translateY(-2px);
+}
+
+h3 {
+    color: var(--primary-color);
+    font-size: 1.1em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--key-border);
+    padding-bottom: 5px;
+}
+
+/* ADSR ve Arpeggiator Modül İçi Düzenlemeler */
+.adsr-module label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.adsr-slider, .control-slider {
+    width: 70%;
+}
+
+/* Range Input Stili (Sürgüler) */
+input[type=range] {
+    width: 100%;
+    margin-top: 5px;
+    -webkit-appearance: none;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: var(--key-border);
+    border-radius: 3px;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    margin-top: -5px; 
+    transition: background 0.1s ease;
+}
+
+input[type=range]:hover::-webkit-slider-thumb {
+    background: var(--primary-color);
+    box-shadow: 0 0 5px var(--primary-color);
+}
+
+
+/* Efekt Toggle Butonu Stili */
+.effect-toggle-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 40px;
+    height: 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7em;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.effect-toggle-btn.active-toggle {
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.effect-toggle-btn:not(.active-toggle) {
+    background-color: var(--hover-bg);
+    color: var(--text-color);
+}
+
+.effect-toggle-btn:not(.active-toggle):hover {
+    background-color: #ff5722; /* Kapanınca daha belirgin bir hover */
+    color: white;
+}
+
+
+/* --- Piyano Bölümü --- */
+#piano-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#octave-controls {
+    margin-bottom: 15px;
+    background: var(--bg-light);
+    padding: 5px 10px;
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.octave-btn {
+    background: var(--module-bg);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.octave-btn:active {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+#piano-keyboard {
+    display: flex;
+    position: relative;
+    padding: 20px 10px;
+    background-color: var(--bg-light);
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Klavye Tuşları */
+.key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 10px 5px;
+    cursor: pointer;
+    transition: all 0.05s ease;
+    user-select: none;
+    position: relative;
+}
+
+.white-key {
+    background-color: var(--key-white);
+    border: 1px solid var(--key-border);
+    color: var(--bg-dark);
+    width: 60px;
+    height: 200px;
+    border-radius: 0 0 5px 5px;
+    z-index: 0;
+    box-shadow: var(--key-shadow);
+}
+
+.black-key {
+    background-color: var(--key-black);
+    border: 1px solid var(--bg-dark);
+    color: var(--key-white);
+    width: 40px;
+    height: 130px;
+    margin: 0 -20px;
+    border-radius: 0 0 3px 3px;
+    z-index: 1;
+    box-shadow: var(--key-shadow);
+}
+
+/* Basılma Efekti (Vibecoding) */
+.key.active {
+    transform: translateY(2px);
+}
+
+.white-key.active {
+    background-color: var(--hover-bg);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.black-key.active {
+    background-color: var(--hover-bg);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.key-note {
+    font-size: 0.8em;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+
+/* --- Yan Panel (Side Panel) --- */
+#side-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100%;
+    background-color: var(--module-bg);
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto; /* Preset listesi uzunsa kaydırma çubuğu */
+}
+
+#side-panel.open {
+    transform: translateX(0);
+}
+
+/* Preset Listesi */
+#preset-list {
+    margin-top: 20px;
+}
+
+.preset-item {
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-left 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.preset-item:hover {
+    background-color: var(--hover-bg);
+    border-left-color: var(--primary-color);
+}
+
+.preset-item.active-preset {
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+    font-weight: bold;
+    border-left-color: var(--bg-dark);
+}
+
+
+/* --- Modallar (Ayarlar/Bilgi) --- */
+.modal {
+    position: fixed;
+    z-index: 200; /* Panelden daha yüksek */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--modal-bg);
+    color: var(--text-color);
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 25px var(--primary-color);
+    transition: background-color 0.4s;
+}
+
+.modal-close {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.modal-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+.modal-content li {
+    margin-bottom: 5px;
+}
+.modal-content h2, .modal-content h3 {
+    color: var(--primary-color);
+    border-bottom: none;
+}

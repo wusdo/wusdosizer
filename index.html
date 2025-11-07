@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synth Lab | Pro Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+
+    <div id="side-panel">
+        <button id="close-panel" class="icon-btn">✕</button>
+        <h2>Hazır Sesler (Presets) 🎶</h2>
+        <div id="preset-list">
+            </div>
+    </div>
+    
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h2>Ayarlar ⚙️</h2>
+            <label for="theme-select">Renk Teması:</label>
+            <select id="theme-select">
+                <option value="dark">Koyu Tema 🌙</option>
+                <option value="light">Açık Tema ☀️</option>
+                <option value="vibrant">Canlı Tema 🚀</option>
+            </select>
+            <button id="close-settings" class="modal-close">Kapat</button>
+        </div>
+    </div>
+
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <h2>Arayüz Bilgilendirmesi ℹ️</h2>
+            <p>Bu arayüz, Tone.js kütüphanesi ile güçlendirilmiş, tam işlevli bir web sentetizörüdür.</p>
+            <h3>Klavye Kontrolleri</h3>
+            <ul>
+                <li>**Fare:** Piyano tuşlarına tıklayarak notaları çalabilirsiniz.</li>
+                <li>**Bilgisayar Klavyesi:** 'A' tuşundan başlayarak klavyenizdeki tuşlar piyano notalarına atanmıştır.</li>
+            </ul>
+            <h3>Modüller ve Efektler</h3>
+            <p>Her modül, ses sinyalini sırayla işler. Sürgüleri kullanarak efekti ayarlayabilir, dairesel sürgü ile o modülün sesini (Volume) ayarlayabilirsiniz. **Üstteki Toggle butonu** ile efekti anında açıp kapatabilirsiniz.</p>
+            <button id="close-info" class="modal-close">Kapat</button>
+        </div>
+    </div>
+
+    <div id="app-container">
+        
+        <header>
+            <div class="header-left">
+                <button id="open-panel" class="icon-btn" title="Hazır Sesler">🎹</button>
+                <h1>SYNTH LAB 🎵</h1>
+            </div>
+            <div class="header-right">
+                <button id="info-btn" class="icon-btn" title="Bilgilendirme">ℹ️</button>
+                <button id="settings-btn" class="icon-btn" title="Ayarlar">⚙️</button>
+            </div>
+        </header>
+
+        <div id="visualizer-panel">
+            <canvas id="analyzer-canvas"></canvas>
+        </div>
+
+        <section id="controls-rack">
+            
+            <div class="module master-module">
+                <h3>Ana Çıkış 🔊</h3>
+                <label for="master-volume">Global Volüm:</label>
+                <input type="range" id="master-volume" min="-30" max="0" step="1" value="-6" title="Ana Ses Çıkışı (dB)">
+            </div>
+            
+            <div class="module adsr-module">
+                <h3>Ses Zarfı (ADSR) 📈</h3>
+                <label>A: <input type="range" class="adsr-slider" data-param="attack" min="0.01" max="2" step="0.05" value="0.05" title="Attack Süresi"></label>
+                <label>D: <input type="range" class="adsr-slider" data-param="decay" min="0.01" max="2" step="0.05" value="0.4" title="Decay Süresi"></label>
+                <label>S: <input type="range" class="adsr-slider" data-param="sustain" min="0" max="1" step="0.1" value="0.5" title="Sustain Seviyesi"></label>
+                <label>R: <input type="range" class="adsr-slider" data-param="release" min="0.1" max="5" step="0.1" value="1" title="Release Süresi"></label>
+            </div>
+
+            <div class="module oscillator-module">
+                <h3>Osilatör 🎶</h3>
+                <label for="waveform">Dalga Tipi:</label>
+                <select id="waveform" title="Osilatör dalga şeklini seçin.">
+                    <option value="sine">Sinüs</option>
+                    <option value="square">Kare</option>
+                    <option value="sawtooth">Testere</option>
+                    <option value="triangle">Üçgen</option>
+                </select>
+            </div>
+
+            <div class="module arp-module">
+                <h3>Arpeggiator 🎼</h3>
+                <label for="arp-mode">Desen:</label>
+                <select id="arp-mode" title="Arpeggiator Desenini Seçin">
+                    <option value="none">Kapalı</option>
+                    <option value="up">Yukarı</option>
+                    <option value="down">Aşağı</option>
+                    <option value="random">Rastgele</option>
+                </select>
+                <label for="tempo">Tempo (BPM):</label>
+                <input type="range" id="tempo" min="60" max="200" step="5" value="120" title="Dakikadaki Vuruş Sayısı">
+            </div>
+
+            <div class="module effect-module" data-effect="filter">
+                <button class="effect-toggle-btn active-toggle" data-effect-id="filter" title="Efekti Aç/Kapa">ON</button>
+                <h3>Filtre 🎛️</h3>
+                <input type="range" class="control-slider" id="filter-freq" min="20" max="20000" step="100" value="15000" title="Kesme Frekansı">
+                <span class="control-label">Frekans</span>
+                <input type="range" class="volume-dial" min="0" max="1" step="0.01" value="1" title="Filtre Sesi (Mix)">
+            </div>
+
+            <div class="module effect-module" data-effect="reverb">
+                <button class="effect-toggle-btn active-toggle" data-effect-id="reverb" title="Efekti Aç/Kapa">ON</button>
+                <h3>Yankı (Reverb) ✨</h3>
+                <input type="range" class="control-slider" id="reverb-mix" min="0" max="1" step="0.05" value="0.3" title="Yankı Karışım Oranı">
+                <span class="control-label">Miktar</span>
+                <input type="range" class="volume-dial" min="0" max="1" step="0.01" value="1" title="Reverb Sesi (Mix)">
+            </div>
+            
+            <div class="module effect-module" data-effect="delay">
+                <button class="effect-toggle-btn active-toggle" data-effect-id="delay" title="Efekti Aç/Kapa">ON</button>
+                <h3>Gecikme (Delay) ⏳</h3>
+                <input type="range" class="control-slider" id="delay-time" min="0" max="1" step="0.05" value="0.4" title="Gecikme Süresi">
+                <span class="control-label">Süre</span>
+                <input type="range" class="volume-dial" min="0" max="1" step="0.01" value="1" title="Delay Sesi (Mix)">
+            </div>
+            
+            <div class="module effect-module" data-effect="phaser">
+                <button class="effect-toggle-btn active-toggle" data-effect-id="phaser" title="Efekti Aç/Kapa">ON</button>
+                <h3>Phaser 🌀</h3>
+                <input type="range" class="control-slider" id="phaser-freq" min="0.1" max="10" step="0.1" value="3" title="Faz Değişim Hızı (Hz)">
+                <span class="control-label">Hız</span>
+                <input type="range" class="volume-dial" min="0" max="1" step="0.01" value="1" title="Phaser Sesi (Mix)">
+            </div>
+
+             <div class="module effect-module" data-effect="tremolo">
+                <button class="effect-toggle-btn active-toggle" data-effect-id="tremolo" title="Efekti Aç/Kapa">ON</button>
+                <h3>Tremolo 〰️</h3>
+                <input type="range" class="control-slider" id="tremolo-depth" min="0" max="1" step="0.1" value="0.7" title="Tremolo Derinliği">
+                <span class="control-label">Derinlik</span>
+                <input type="range" class="volume-dial" min="0" max="1" step="0.01" value="1" title="Tremolo Sesi (Mix)">
+            </div>
+
+            <div class="module effect-module" data-effect="chorus">
+                <button class="effect-toggle-btn active-toggle" data-effect-id="chorus" title="Efekti Aç/Kapa">ON</button>
+                <h3>Chorus 👯</h3>
+                <input type="range" class="control-slider" id="chorus-rate" min="0.1" max="10" step="0.1" value="1.5" title="Hız (Hz)">
+                <span class="control-label">Hız</span>
+                <input type="range" class="volume-dial" min="0" max="1" step="0.01" value="1" title="Chorus Sesi (Mix)">
+            </div>
+            
+             <div class="module effect-module" data-effect="bitcrusher">
+                <button class="effect-toggle-btn active-toggle" data-effect-id="bitcrusher" title="Efekti Aç/Kapa">ON</button>
+                <h3>Bit Crusher 💾</h3>
+                <input type="range" class="control-slider" id="bitcrusher-bits" min="1" max="8" step="1" value="8" title="Bit Derinliği (1=Düşük)">
+                <span class="control-label">Bits</span>
+                <input type="range" class="volume-dial" min="0" max="1" step="0.01" value="1" title="BitCrusher Sesi (Mix)">
+            </div>
+            
+        </section>
+
+        <section id="piano-section">
+            <div id="octave-controls">
+                <button id="octave-down" class="octave-btn" title="Oktavı Azalt">📉</button>
+                <span id="current-octave">4</span>
+                <button id="octave-up" class="octave-btn" title="Oktavı Yükselt">📈</button>
+            </div>
+            <div id="piano-keyboard">
+                </div>
+        </section>
+
+    </div>
+
+    <script src="https://unpkg.com/tone@14.9.14/build/Tone.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
