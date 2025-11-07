@@ -1,0 +1,1 @@
+WusdoSizer v1.0: A modern, feature-rich web synthesizer built with HTML5/CSS and Tone.js. It features a fully dynamic effect chain with seven togglable effects, real-time waveform visualization, ADSR control, and 20+ presets, focusing on a clean, "Vibecoding" UI aesthetic.
